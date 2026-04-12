@@ -23,9 +23,9 @@ const places = [
 
 const STATS = [
   { value: "50+", label: "Destinations" },
-  { value: "500K", label: "Completed Trips" },
-  { value: "410K", label: "Group Trips" },
-  { value: "300+", label: "Positive Reviews" },
+  { value: "500K", label: "Voyageurs Heureux" },
+  { value: "410K", label: "Circuits Privés" },
+  { value: "300+", label: "Avis Clients" },
 ];
 
 const THUMB_H = 224;
@@ -72,7 +72,7 @@ export default function Hero() {
             >
               <Plane height={14} stroke="white" />
               <span className="text-white text-[10px] font-semibold tracking-widest uppercase">
-                Welcome To TourDen
+                Bienvenue chez TourDen
               </span>
             </motion.div>
 
@@ -87,7 +87,7 @@ export default function Hero() {
               >
                 {active.name}
                 <br />
-                <span className="text-[#4ade80]">With Tour Den</span>
+                <span className="text-[#4ade80]">L'aventure commence ici</span>
               </motion.h1>
             </AnimatePresence>
 
@@ -110,18 +110,25 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="flex flex-wrap gap-2.5 mb-5"
             >
-              <button className="bg-[#1a6b4a] text-white font-semibold px-4 py-2.5 rounded-full flex items-center gap-2 hover:bg-[#155a3d] transition-colors text-xs">
-                Explore Destinations
+              <motion.button 
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="bg-[#1a6b4a] text-white font-semibold px-4 py-2.5 rounded-full flex items-center gap-2 hover:bg-[#155a3d] transition-colors text-xs shadow-lg"
+              >
+                Explorer nos destinations
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
-              </button>
-              <button className="border border-white/50 text-white font-semibold px-4 py-2.5 rounded-full flex items-center gap-2 hover:bg-white/10 transition-colors text-xs">
+              </motion.button>
+              <motion.button 
+                whileHover={{ backgroundColor: "rgba(255,255,255,0.1)" }}
+                className="border border-white/50 text-white font-semibold px-4 py-2.5 rounded-full flex items-center gap-2 transition-colors text-xs"
+              >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
-                Call Us
-              </button>
+                Nous Appeler
+              </motion.button>
             </motion.div>
 
             <div className="flex items-center gap-2">
@@ -157,13 +164,13 @@ export default function Hero() {
         </div>
 
         <div className="mx-5 mt-4 mb-8 bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <h2 className="text-base font-bold text-gray-800 mb-3">Request A Free Quote</h2>
+          <h2 className="text-base font-bold text-gray-800 mb-3">Votre Devis Gratuit</h2>
           <div className="flex flex-col gap-2.5">
-            <input type="text" placeholder="Your Name" className="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#1a6b4a] transition-colors" />
-            <input type="text" placeholder="Location" className="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#1a6b4a] transition-colors" />
+            <input type="text" placeholder="Votre Nom" className="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#1a6b4a] transition-colors" />
+            <input type="text" placeholder="Destination de rêve" className="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#1a6b4a] transition-colors" />
             <input type="date" className="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#1a6b4a] transition-colors text-gray-500" />
             <button className="bg-[#1a6b4a] text-white font-semibold px-6 py-3 rounded-2xl flex items-center justify-center gap-2 hover:bg-[#155a3d] transition-colors">
-              Submit
+              Envoyer
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
@@ -198,7 +205,7 @@ export default function Hero() {
                 >
                   <Plane height={17} stroke="white" />
                   <span className="text-white text-xs font-semibold tracking-widest uppercase">
-                    Welcome To TourDen
+                    L'évasion commence ici
                   </span>
                 </motion.div>
 
@@ -213,7 +220,7 @@ export default function Hero() {
                   >
                     {active.name}
                     <br />
-                    <span className="text-[#4ade80]">With Tour Den</span>
+                    <span className="text-[#4ade80]">Une expérience Tour Den</span>
                   </motion.h1>
                 </AnimatePresence>
 
@@ -237,7 +244,7 @@ export default function Hero() {
                   className="flex flex-wrap gap-4"
                 >
                   <button className="bg-[#1a6b4a] text-white font-semibold px-6 py-3 rounded-full flex items-center gap-2 hover:bg-[#155a3d] transition-colors">
-                    Explore Destinations
+                    Découvrir nos offres
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
@@ -246,7 +253,7 @@ export default function Hero() {
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
-                    Call Us: +1 (123) 567-8912
+                    Nous appeler : +1 (123) 567-8912
                   </button>
                 </motion.div>
               </div>
@@ -268,13 +275,13 @@ export default function Hero() {
                 <div className="border-t border-white/10 grid grid-cols-2 md:grid-cols-4 shrink-0 row-span-55">
                   <section className="bg-[#1a6b4a]/10 shadow-md col-span-4 rounded-b-xl">
                     <div className="max-w-4xl mx-auto px-4 sm:px-6 relative top-6">
-                      <h2 className="text-xl font-bold text-gray-800 mb-4">Request A Free Quote</h2>
+                      <h2 className="text-xl font-bold text-gray-800 mb-4">Demander un Devis Personnalisé</h2>
                       <div className="grid sm:grid-cols-4 gap-3">
-                        <input type="text" placeholder="Your Name" className="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#1a6b4a] transition-colors" />
-                        <input type="text" placeholder="Location" className="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#1a6b4a] transition-colors" />
+                        <input type="text" placeholder="Votre Nom" className="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#1a6b4a] transition-colors" />
+                        <input type="text" placeholder="Destination souhaitée" className="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#1a6b4a] transition-colors" />
                         <input type="date" className="border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#1a6b4a] transition-colors text-gray-500" />
                         <button className="bg-[#1a6b4a] text-white font-semibold px-6 py-3 rounded-2xl flex items-center justify-center gap-2 hover:bg-[#155a3d] transition-colors">
-                          Submit
+                          Valider
                           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                           </svg>

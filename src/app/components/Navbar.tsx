@@ -5,9 +5,9 @@ import Link from "next/link"
 import { motion, useScroll, useMotionValueEvent } from 'motion/react'
 
 const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Produits", href: "/produits" },
+  { label: "Accueil", href: "/" },
+  { label: "À Propos", href: "/about" },
+  { label: "Nos Séjours", href: "/produits" },
   { label: "Services", href: "/services" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
@@ -92,6 +92,25 @@ export default function Navbar() {
 
           {/* Book Now + burger */}
           <div className="flex items-center gap-3">
+            <motion.div
+              className="hidden md:block mr-2"
+              animate={{ color: scrolled ? "#333333" : "#ffffff" }}
+            >
+              <div className="flex items-center gap-1 rounded-full border border-gray-200 bg-white p-1 shadow-sm">
+                <Link
+                  href="/login"
+                  className="rounded-full px-4 py-1.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-50"
+                >
+                  Connexion
+                </Link>
+                <Link
+                  href="/register"
+                  className="rounded-full bg-[#1a6b4a] px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-[#155a3d]"
+                >
+                  Inscription
+                </Link>
+              </div>
+            </motion.div>
             <motion.button
               className="hidden md:flex items-center gap-1.5 bg-[#1a6b4a] text-white text-sm font-medium px-4 py-2 rounded-full"
               whileHover={{
@@ -101,7 +120,7 @@ export default function Navbar() {
               }}
               transition={{ duration: 0.2 }}
             >
-              Book Now
+              Réserver
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>

@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+"use client";
+
+import { motion, Variants } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -17,90 +19,103 @@ import {
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-export const metadata: Metadata = {
-  title: "Services | TourDen",
-  description:
-    "Discover TourDen tourism services including custom itinerary planning, bookings, transfers, travel support, and guided experiences.",
-};
-
 const SERVICES = [
   {
     icon: Compass,
-    title: "Custom Itinerary Design",
-    text: "We shape destination routes around your budget, travel style, group size, and desired pace.",
+    title: "Itinéraires sur Mesure",
+    text: "Nous concevons vos parcours selon votre budget, votre style de voyage, la taille de votre groupe et votre rythme idéal.",
   },
   {
     icon: Hotel,
-    title: "Accommodation Booking",
-    text: "From boutique stays to premium resorts, we match comfort level with destination character.",
+    title: "Réservation d'Hébergement",
+    text: "Des hôtels de charme aux complexes haut de gamme, nous marions votre niveau de confort au caractère unique de chaque destination.",
   },
   {
     icon: CarFront,
-    title: "Airport & Local Transfers",
-    text: "Reliable pickup, private transport, and smooth movement between key tourism moments.",
+    title: "Transferts Aéroport & Locaux",
+    text: "Prise en charge fiable, transport privé et déplacements fluides pour profiter de chaque moment fort de votre séjour.",
   },
   {
     icon: Users,
-    title: "Group & Family Coordination",
-    text: "We simplify logistics for couples, families, and small groups with different travel needs.",
+    title: "Coordination de Groupes & Familles",
+    text: "Nous simplifions la logistique pour les couples, les familles et les petits groupes aux besoins variés.",
   },
   {
     icon: MapPinned,
-    title: "Guided Experiences",
-    text: "Local tours, signature landmarks, and cultural activities selected for quality and authenticity.",
+    title: "Expériences Guidées",
+    text: "Visites locales, sites emblématiques et activités culturelles sélectionnés rigoureusement pour leur qualité et leur authenticité.",
   },
   {
     icon: Headphones,
-    title: "Travel Support",
-    text: "Our team stays available before departure and during the trip when questions or changes appear.",
+    title: "Assistance Voyage",
+    text: "Notre équipe reste à votre entière disposition avant le départ et tout au long de votre périple pour répondre à vos besoins.",
   },
 ];
 
 const STEPS = [
   {
     number: "01",
-    title: "We Understand Your Plan",
-    text: "You tell us where you want to go, who is traveling, and what kind of experience you want.",
+    title: "Nous Écoutons Votre Projet",
+    text: "Dites-nous où vous rêvez d'aller, avec qui vous voyagez et quel type d'expérience vous recherchez.",
   },
   {
     number: "02",
-    title: "We Build The Service Mix",
-    text: "We combine transport, stays, activities, and support into one polished tourism plan.",
+    title: "Nous Créons Votre Sélection",
+    text: "Nous combinons transport, séjour, activités et assistance dans un plan de voyage parfaitement orchestré.",
   },
   {
     number: "03",
-    title: "You Travel With Confidence",
-    text: "Once confirmed, we keep the trip organized and remain available to support the journey.",
+    title: "Voyagez en Toute Sérénité",
+    text: "Une fois confirmé, nous gérons toute l'organisation et restons disponibles pour vous accompagner durant tout le trajet.",
   },
 ];
 
 const HIGHLIGHTS = [
-  "Transparent planning with realistic timing and clear trip structure.",
-  "Tourism services adapted to beach, city, nature, luxury, and cultural travel.",
-  "Warm, human communication instead of generic one-size-fits-all booking support.",
+  "Une planification transparente avec des horaires réalistes et une structure de voyage claire.",
+  "Des services adaptés à tous les styles : plage, ville, nature, luxe ou immersion culturelle.",
+  "Une communication humaine et chaleureuse, loin des plateformes de réservation génériques.",
 ];
 
 const AUDIENCES = [
   {
-    title: "For Couples",
-    text: "Romantic escapes with elegant pacing, scenic stays, and memorable destination moments.",
+    title: "Pour les Couples",
+    text: "Escapades romantiques au rythme élégant, avec des séjours pittoresques et des moments inoubliables.",
   },
   {
-    title: "For Families",
-    text: "Balanced itineraries with comfort, practical logistics, and activities that suit mixed ages.",
+    title: "Pour les Familles",
+    text: "Itinéraires équilibrés alliant confort, logistique pratique et activités adaptées à tous les âges.",
   },
   {
-    title: "For Small Groups",
-    text: "Smooth organization for friends, corporate retreats, and special-interest tourism journeys.",
+    title: "Pour les Petits Groupes",
+    text: "Organisation fluide pour les amis, les séminaires d'entreprise et les voyages thématiques.",
   },
 ];
+
+const smoothFadeIn: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+  },
+};
 
 export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-[#f6faf8] text-gray-900">
       <Navbar />
 
-      <main>
+      <motion.main initial="hidden" animate="visible" variants={containerVariants}>
+
+        {/* HERO */}
         <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0d3e35_0%,#155a3d_58%,#1d7c56_100%)] pt-28 text-white">
           <div className="absolute inset-0 opacity-20">
             <div className="absolute left-[-5rem] top-10 h-56 w-56 rounded-full bg-white/20 blur-3xl" />
@@ -109,55 +124,74 @@ export default function ServicesPage() {
           </div>
 
           <div className="relative mx-auto grid max-w-7xl gap-14 px-4 pb-18 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:px-8">
-            <div className="max-w-2xl">
+            <motion.div variants={smoothFadeIn} className="max-w-2xl">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em]">
                 <Sparkles className="h-4 w-4" />
-                TourDen Services
+                L&apos;Excellence TourDen
               </div>
 
               <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
-                Tourism Services Designed To Make Travel Feel Smooth.
+                Des Services Touristiques Pensés pour un Voyage Serein.
               </h1>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/80 sm:text-base">
-                We do more than sell destinations. We help travelers plan, coordinate, book, and enjoy the full experience with confidence.
+                Nous faisons bien plus que vendre des destinations. Nous aidons les voyageurs à planifier, coordonner, réserver et savourer chaque instant avec sérénité.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0f5a4f] transition hover:bg-[#e9f7f1]"
-                >
-                  Talk To Our Team
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/produits"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-                >
-                  Explore Packages
-                </Link>
+                <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0f5a4f] transition hover:bg-[#e9f7f1]"
+                  >
+                    Discuter avec l&apos;Équipe
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </motion.div>
+                <motion.div whileHover={{ backgroundColor: "rgba(255,255,255,0.12)" }} className="rounded-full">
+                  <Link
+                    href="/produits"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                  >
+                    Explorer nos Offres
+                  </Link>
+                </motion.div>
               </div>
 
-              <div className="mt-10 grid gap-4 sm:grid-cols-3">
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                className="mt-10 grid gap-4 sm:grid-cols-3"
+              >
                 {[
-                  { label: "Core Services", value: "6+" },
-                  { label: "Support Window", value: "7 Days" },
-                  { label: "Trip Styles", value: "Flexible" },
+                  { label: "Services Clés", value: "6+" },
+                  { label: "Assistance", value: "7 Jours" },
+                  { label: "Styles de Voyage", value: "Sur Mesure" },
                 ].map((item) => (
-                  <div key={item.label} className="rounded-2xl border border-white/15 bg-white/10 px-4 py-5 backdrop-blur-sm">
+                  <motion.div
+                    variants={smoothFadeIn}
+                    whileHover={{ y: -6, backgroundColor: "rgba(255,255,255,0.18)" }}
+                    key={item.label}
+                    className="rounded-2xl border border-white/15 bg-white/10 px-4 py-5 backdrop-blur-sm transition-colors"
+                  >
                     <div className="text-2xl font-extrabold">{item.value}</div>
                     <div className="mt-1 text-xs uppercase tracking-[0.22em] text-white/65">{item.label}</div>
-                  </div>
+                  </motion.div>
                 ))}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
-            <div className="relative min-h-[520px]">
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="relative min-h-[520px]"
+            >
               <div className="absolute left-0 top-0 h-[70%] w-[72%] overflow-hidden rounded-[2rem] border border-white/15 shadow-2xl">
                 <Image
                   src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=80"
-                  alt="Traveler with luggage in a tourism setting"
+                  alt="Voyageur avec bagages dans un cadre touristique"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -167,155 +201,225 @@ export default function ServicesPage() {
               <div className="absolute bottom-0 right-0 h-[52%] w-[56%] overflow-hidden rounded-[2rem] border border-white/15 shadow-2xl">
                 <Image
                   src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80"
-                  alt="Road trip view in a travel destination"
+                  alt="Vue d'un road trip dans une destination de voyage"
                   fill
                   sizes="(max-width: 1024px) 75vw, 24vw"
                   className="object-cover"
                 />
               </div>
-              <div className="absolute bottom-24 left-8 max-w-xs rounded-[1.5rem] border border-white/20 bg-[#082f2a]/85 p-6 shadow-xl backdrop-blur-md">
+              <motion.div
+                whileHover={{ scale: 1.03 }}
+                transition={{ duration: 0.4 }}
+                className="absolute bottom-24 left-8 max-w-xs rounded-[1.5rem] border border-white/20 bg-[#082f2a]/85 p-6 shadow-xl backdrop-blur-md"
+              >
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#9be5b5]">
                   <BriefcaseBusiness className="h-4 w-4" />
-                  Practical And Premium
+                  Pratique & Premium
                 </div>
-                <p className="mt-3 text-sm leading-6 text-white/78">
-                  Our services are built around real logistics, beautiful experiences, and dependable communication.
+                <p className="mt-3 text-sm leading-6 text-white/80">
+                  Nos services reposent sur une logistique réelle, des expériences magnifiques et une communication fiable.
                 </p>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </section>
 
+        {/* GRILLE SERVICES */}
         <section className="bg-white py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={smoothFadeIn}
+              className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"
+            >
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-[#e7f5ef] px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#0f5a4f]">
                   <CalendarCheck2 className="h-4 w-4" />
-                  Our Core Services
+                  Nos Services Clés
                 </div>
                 <h2 className="mt-4 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-                  Everything You Need Around The Trip, Not Just The Destination.
+                  Tout le Nécessaire Autour du Voyage, pas seulement la Destination.
                 </h2>
               </div>
               <p className="max-w-xl text-sm leading-7 text-gray-600">
-                We combine tourism planning, bookings, local coordination, and travel support into one clear service experience.
+                Nous fusionnons planification, réservations, coordination locale et assistance voyage en une expérience client fluide et transparente.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={containerVariants}
+              className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
+            >
               {SERVICES.map(({ icon: Icon, title, text }) => (
-                <article
+                <motion.article
+                  variants={smoothFadeIn}
+                  whileHover={{ y: -10, boxShadow: "0 25px 50px -12px rgb(0 0 0 / 0.08)" }}
                   key={title}
-                  className="rounded-[1.8rem] border border-[#e3ede8] bg-[#f8fbfa] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                  className="rounded-[1.8rem] border border-[#e3ede8] bg-[#f8fbfa] p-7 shadow-sm transition-shadow"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0f5a4f] text-white">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-5 text-xl font-bold text-gray-900">{title}</h3>
                   <p className="mt-3 text-sm leading-6 text-gray-600">{text}</p>
-                </article>
+                </motion.article>
               ))}
-            </div>
+            </motion.div>
           </div>
         </section>
 
+        {/* HIGHLIGHTS + STEPS */}
         <section className="bg-[#f6faf8] py-20">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
-            <div>
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={smoothFadeIn}
+            >
               <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#0f5a4f] shadow-sm">
                 <ShieldCheck className="h-4 w-4" />
-                Why It Works
+                Pourquoi ça marche
               </div>
               <h2 className="mt-5 text-3xl font-extrabold leading-tight text-gray-900 sm:text-4xl">
-                Services Built Around Clarity, Timing, And Traveler Comfort.
+                Des Services Conçus pour la Clarté, le Rythme et Votre Confort.
               </h2>
 
-              <div className="mt-8 space-y-4">
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                className="mt-8 space-y-4"
+              >
                 {HIGHLIGHTS.map((highlight) => (
-                  <div key={highlight} className="flex items-start gap-3 rounded-2xl border border-[#e3ede8] bg-white px-5 py-4 shadow-sm">
+                  <motion.div
+                    variants={smoothFadeIn}
+                    whileHover={{ x: 5 }}
+                    key={highlight}
+                    className="flex items-start gap-3 rounded-2xl border border-[#e3ede8] bg-white px-5 py-4 shadow-sm transition-transform"
+                  >
                     <span className="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#e7f5ef] text-[#0f5a4f]">
                       <ShieldCheck className="h-4 w-4" />
                     </span>
                     <p className="text-sm leading-6 text-gray-600">{highlight}</p>
-                  </div>
+                  </motion.div>
                 ))}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={containerVariants}
+              className="grid gap-5 md:grid-cols-3"
+            >
               {STEPS.map((step) => (
-                <article
+                <motion.article
+                  variants={smoothFadeIn}
+                  whileHover={{ y: -8, boxShadow: "0 20px 40px -10px rgb(0 0 0 / 0.07)" }}
                   key={step.number}
-                  className="rounded-[1.75rem] border border-[#e3ede8] bg-white p-7 shadow-sm"
+                  className="rounded-[1.75rem] border border-[#e3ede8] bg-white p-7 shadow-sm transition-shadow"
                 >
                   <div className="text-sm font-extrabold tracking-[0.25em] text-[#1a6b4a]">{step.number}</div>
                   <h3 className="mt-4 text-xl font-bold text-gray-900">{step.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-gray-600">{step.text}</p>
-                </article>
+                </motion.article>
               ))}
-            </div>
+            </motion.div>
           </div>
         </section>
 
+        {/* AUDIENCES */}
         <section className="bg-white py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-10 text-center">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={smoothFadeIn}
+              className="mb-10 text-center"
+            >
               <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-[#e7f5ef] px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#0f5a4f]">
                 <Users className="h-4 w-4" />
-                Who We Serve
+                À Qui Nous Nous Adressons
               </div>
               <h2 className="mt-4 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-                Flexible Services For Different Kinds Of Travelers.
+                Des Services Flexibles pour Tous les Profils de Voyageurs.
               </h2>
-            </div>
+            </motion.div>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={containerVariants}
+              className="grid gap-5 md:grid-cols-3"
+            >
               {AUDIENCES.map((item) => (
-                <article
+                <motion.article
+                  variants={smoothFadeIn}
+                  whileHover={{ y: -8, boxShadow: "0 20px 40px -10px rgb(0 0 0 / 0.07)" }}
                   key={item.title}
-                  className="rounded-[1.8rem] border border-[#e3ede8] bg-[#f8fbfa] p-7 shadow-sm transition hover:shadow-md"
+                  className="rounded-[1.8rem] border border-[#e3ede8] bg-[#f8fbfa] p-7 shadow-sm transition-shadow"
                 >
                   <h3 className="text-xl font-bold text-gray-900">{item.title}</h3>
                   <p className="mt-3 text-sm leading-6 text-gray-600">{item.text}</p>
-                </article>
+                </motion.article>
               ))}
-            </div>
+            </motion.div>
           </div>
         </section>
 
+        {/* CTA FINAL */}
         <section className="bg-[#f6faf8] py-20">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[2.25rem] bg-[linear-gradient(135deg,#0c3b33_0%,#166347_100%)] px-8 py-12 text-center text-white shadow-2xl sm:px-12">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={smoothFadeIn}
+              className="rounded-[2.25rem] bg-[linear-gradient(135deg,#0c3b33_0%,#166347_100%)] px-8 py-12 text-center text-white shadow-2xl sm:px-12"
+            >
               <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#9be5b5]">
                 <Sparkles className="h-4 w-4" />
-                Ready To Use Our Services?
+                Prêt à partir avec nous ?
               </div>
               <h2 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">
-                Let&apos;s Build The Right Travel Setup For Your Next Journey.
+                Construisons Ensemble l&apos;Organisation Parfaite pour Votre Prochain Voyage.
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">
-                Tell us what you need, and we&apos;ll help combine planning, bookings, support, and tourism experiences into one clear proposal.
+                Dites-nous ce dont vous avez besoin, et nous combinerons planification, réservations, assistance et expériences en une proposition claire et irrésistible.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0f5a4f] transition hover:bg-[#e9f7f1]"
-                >
-                  Contact Our Advisors
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/produits"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-                >
-                  View Our Packages
-                </Link>
+                <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0f5a4f] transition hover:bg-[#e9f7f1]"
+                  >
+                    Contacter nos Conseillers
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </motion.div>
+                <motion.div whileHover={{ backgroundColor: "rgba(255,255,255,0.12)" }} className="rounded-full">
+                  <Link
+                    href="/produits"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                  >
+                    Voir nos Forfaits
+                  </Link>
+                </motion.div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
-      </main>
+      </motion.main>
 
       <Footer />
     </div>

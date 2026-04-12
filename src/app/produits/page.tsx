@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+"use client";
+
+import { motion, Variants } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -13,12 +15,6 @@ import {
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-
-export const metadata: Metadata = {
-  title: "Produits | TourDen",
-  description:
-    "Explore TourDen travel products and curated tourism packages for beaches, culture, adventure, and luxury escapes.",
-};
 
 type TravelProduct = {
   id: number;
@@ -41,157 +37,174 @@ const PRODUCTS: TravelProduct[] = [
   {
     id: 1,
     name: "Maldives",
-    title: "Maldives Luxury Escape",
+    title: "Évasion de Luxe aux Maldives",
     price: "$180",
     original: "$600",
     rating: 5.0,
     reviews: 325,
-    nights: "8 Nights",
-    days: "9 Days",
-    discount: "10% OFF",
+    nights: "8 Nuits",
+    days: "9 Jours",
+    discount: "-10%",
     img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200&q=80",
-    category: "Luxury",
-    location: "Indian Ocean",
-    blurb: "Private beach moments, refined stays, and serene island energy for premium travelers.",
+    category: "Luxe",
+    location: "Océan Indien",
+    blurb: "Plages privées, séjours raffinés et l'énergie sereine des îles pour voyageurs exigeants.",
   },
   {
     id: 2,
-    name: "Thailand",
-    title: "Thailand Adventure Tour",
+    name: "Thaïlande",
+    title: "Aventure au Cœur de la Thaïlande",
     price: "$290",
     original: "$900",
     rating: 5.0,
     reviews: 120,
-    nights: "3 Nights",
-    days: "4 Days",
-    discount: "12% OFF",
+    nights: "3 Nuits",
+    days: "4 Jours",
+    discount: "-12%",
     img: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1200&q=80",
-    category: "Adventure",
-    location: "Southeast Asia",
-    blurb: "An energetic route with culture, food, island motion, and memorable city rhythm.",
+    category: "Aventure",
+    location: "Asie du Sud-Est",
+    blurb: "Un parcours dynamique entre culture, gastronomie, îles paradisiaques et rythme urbain.",
   },
   {
     id: 3,
     name: "Canada",
-    title: "Canada's Waterfall",
+    title: "Splendeurs Naturelles du Canada",
     price: "$100",
     original: "$900",
     rating: 5.0,
     reviews: 86,
-    nights: "6 Nights",
-    days: "6 Days",
-    discount: "15% OFF",
+    nights: "6 Nuits",
+    days: "6 Jours",
+    discount: "-15%",
     img: "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=1200&q=80",
     category: "Nature",
-    location: "North America",
-    blurb: "Fresh air, scenic roads, and dramatic natural landscapes for relaxed explorers.",
+    location: "Amérique du Nord",
+    blurb: "Grand air, routes panoramiques et paysages grandioses pour une exploration ressourçante.",
   },
   {
     id: 4,
-    name: "India",
-    title: "India's Taj Mahal",
+    name: "Inde",
+    title: "Le Taj Mahal et les Trésors de l'Inde",
     price: "$100",
     original: "$860",
     rating: 5.0,
     reviews: 214,
-    nights: "6 Nights",
-    days: "7 Days",
-    discount: "10% OFF",
+    nights: "6 Nuits",
+    days: "7 Jours",
+    discount: "-10%",
     img: "https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80",
     category: "Culture",
-    location: "South Asia",
-    blurb: "A rich cultural journey full of architecture, heritage stories, and vivid local life.",
+    location: "Asie du Sud",
+    blurb: "Un voyage culturel riche : architecture ancestrale, récits historiques et vie locale vibrante.",
   },
   {
     id: 5,
-    name: "Dubai",
-    title: "Dubai City Tour",
+    name: "Dubaï",
+    title: "Escale Urbaine à Dubaï",
     price: "$220",
     original: "$750",
     rating: 4.9,
     reviews: 198,
-    nights: "4 Nights",
-    days: "5 Days",
-    discount: "10% OFF",
+    nights: "4 Nuits",
+    days: "5 Jours",
+    discount: "-10%",
     img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=80",
-    category: "City",
-    location: "Middle East",
-    blurb: "Skyline glamour, desert contrast, shopping, and modern hospitality in one itinerary.",
+    category: "Ville",
+    location: "Moyen-Orient",
+    blurb: "L'éclat des gratte-ciel, le contraste du désert et l'hospitalité moderne en un seul séjour.",
   },
   {
     id: 6,
-    name: "Switzerland",
-    title: "Swiss Alps Retreat",
+    name: "Suisse",
+    title: "Retraite dans les Alpes Suisses",
     price: "$350",
     original: "$1100",
     rating: 5.0,
     reviews: 162,
-    nights: "5 Nights",
-    days: "6 Days",
-    discount: "12% OFF",
+    nights: "5 Nuits",
+    days: "6 Jours",
+    discount: "-12%",
     img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80",
     category: "Nature",
     location: "Europe",
-    blurb: "A calm, panoramic escape with alpine views, rail journeys, and fresh mountain air.",
+    blurb: "Une évasion panoramique : sommets enneigés, voyages en train et air pur des montagnes.",
   },
   {
     id: 7,
-    name: "Japan",
-    title: "Japan Cherry Blossom",
+    name: "Japon",
+    title: "Le Japon au Temps des Cerisiers",
     price: "$280",
     original: "$950",
     rating: 5.0,
     reviews: 301,
-    nights: "7 Nights",
-    days: "8 Days",
-    discount: "15% OFF",
+    nights: "7 Nuits",
+    days: "8 Jours",
+    discount: "-15%",
     img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&q=80",
-    category: "Seasonal",
-    location: "East Asia",
-    blurb: "Graceful temples, blossom season beauty, and a polished blend of tradition and motion.",
+    category: "Saisonnier",
+    location: "Asie de l'Est",
+    blurb: "Temples gracieux, poésie des cerisiers en fleurs et un mélange parfait entre tradition et futur.",
   },
   {
     id: 8,
-    name: "Greece",
-    title: "Santorini Sunset Tour",
+    name: "Grèce",
+    title: "Coucher de Soleil à Santorin",
     price: "$260",
     original: "$880",
     rating: 4.8,
     reviews: 144,
-    nights: "5 Nights",
-    days: "6 Days",
-    discount: "10% OFF",
+    nights: "5 Nuits",
+    days: "6 Jours",
+    discount: "-10%",
     img: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1200&q=80",
-    category: "Romance",
-    location: "Mediterranean",
-    blurb: "Whitewashed views, sea light, and sunset-focused travel for couples and dreamers.",
+    category: "Romantique",
+    location: "Méditerranée",
+    blurb: "Villages blanchis à la chaux, lumière azur et couchers de soleil mythiques pour les rêveurs.",
   },
 ];
 
 const COLLECTIONS = [
-  "Luxury Escapes",
-  "Adventure Tours",
-  "Cultural Journeys",
-  "Beach Holidays",
+  "Évasions de Luxe",
+  "Tours d'Aventure",
+  "Voyages Culturels",
+  "Vacances à la Plage",
 ];
 
 const BENEFITS = [
   {
     icon: ShieldCheck,
-    title: "Carefully Curated Packages",
-    text: "Every travel product is assembled for balance, comfort, and memorable destination moments.",
+    title: "Forfaits Sélectionnés avec Soin",
+    text: "Chaque voyage est conçu pour l'équilibre, le confort et des moments inoubliables.",
   },
   {
     icon: Clock3,
-    title: "Smooth Itinerary Design",
-    text: "We avoid overloaded schedules and build tourism routes that feel exciting but realistic.",
+    title: "Itinéraires Fluides",
+    text: "Nous évitons les programmes surchargés pour créer des parcours stimulants mais réalistes.",
   },
   {
     icon: Users,
-    title: "Flexible For Real Travelers",
-    text: "Our tours adapt well to couples, families, and small groups with different pacing needs.",
+    title: "Flexibilité Totale",
+    text: "Nos circuits s'adaptent aux couples, familles et petits groupes selon leur propre rythme.",
   },
 ];
+
+const smoothFadeIn: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+  },
+};
 
 function StarRow({ rating, reviews }: { rating: number; reviews: number }) {
   return (
@@ -203,17 +216,28 @@ function StarRow({ rating, reviews }: { rating: number; reviews: number }) {
   );
 }
 
-function ProductCard({ product }: { product: TravelProduct }) {
+function ProductCard({ product, index }: { product: TravelProduct; index: number }) {
   return (
-    <article className="overflow-hidden rounded-[1.9rem] border border-[#dfe9e4] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-      <div className="relative h-80">
-        <Image
-          src={product.img}
-          alt={product.name}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-          className="object-cover"
-        />
+    <motion.article
+      variants={smoothFadeIn}
+      custom={index}
+      whileHover={{ y: -12, boxShadow: "0 30px 60px -15px rgb(0 0 0 / 0.12)" }}
+      className="overflow-hidden rounded-[1.9rem] border border-[#dfe9e4] bg-white shadow-sm transition-shadow"
+    >
+      <div className="relative h-80 overflow-hidden"> {/* Parent de l'image produit */}
+        <motion.div
+          whileHover={{ scale: 1.05 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative h-full w-full"
+        >
+          <Image
+            src={product.img}
+            alt={product.name}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+            className="object-cover"
+          />
+        </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/5" />
         <div className="absolute left-5 top-5 flex flex-wrap gap-2">
           <span className="rounded-full bg-[#1a6b4a] px-3 py-1 text-xs font-semibold text-white">
@@ -242,17 +266,19 @@ function ProductCard({ product }: { product: TravelProduct }) {
       <div className="flex items-center justify-between gap-4 p-5">
         <div>
           <div className="text-xs text-gray-400 line-through">{product.original} USD</div>
-          <div className="text-lg font-extrabold text-[#0f5a4f]">From {product.price} USD</div>
+          <div className="text-lg font-extrabold text-[#0f5a4f]">Dès {product.price} USD</div>
         </div>
-        <Link
-          href="/contact"
-          className="inline-flex items-center gap-2 rounded-full bg-[#1a6b4a] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#155a3d]"
-        >
-          Book This Tour
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-full bg-[#1a6b4a] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#155a3d]"
+          >
+            Réserver ce Voyage
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </motion.div>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
@@ -261,7 +287,9 @@ export default function ProduitsPage() {
     <div className="min-h-screen bg-[#f6faf8] text-gray-900">
       <Navbar />
 
-      <main>
+      <motion.main initial="hidden" animate="visible" variants={containerVariants}>
+
+        {/* HERO */}
         <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0d3e35_0%,#155a3d_58%,#1d7c56_100%)] pt-28 text-white">
           <div className="absolute inset-0 opacity-20">
             <div className="absolute left-[-5rem] top-10 h-56 w-56 rounded-full bg-white/20 blur-3xl" />
@@ -270,56 +298,75 @@ export default function ProduitsPage() {
           </div>
 
           <div className="relative mx-auto grid max-w-7xl gap-14 px-4 pb-18 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:px-8">
-            <div className="max-w-2xl">
+            <motion.div variants={smoothFadeIn} className="max-w-2xl">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em]">
                 <Sparkles className="h-4 w-4" />
-                TourDen Products
+                Nos Destinations
               </div>
 
               <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
-                Travel Products Built For Discovery, Comfort, And Story.
+                Des Voyages Conçus pour la Découverte, le Confort et l&apos;Émotion.
               </h1>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/80 sm:text-base">
-                Browse our tourism packages for beaches, nature, city energy, culture, and luxury.
-                Each tour is shaped to feel beautiful, practical, and easy to book.
+                Découvrez nos forfaits pour la plage, la nature, la ville, la culture ou le luxe.
+                Chaque circuit est pensé pour être magnifique, pratique et facile à réserver.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0f5a4f] transition hover:bg-[#e9f7f1]"
-                >
-                  Request Custom Offer
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-                >
-                  Why Travel With Us
-                </Link>
+                <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0f5a4f] transition hover:bg-[#e9f7f1]"
+                  >
+                    Demander une Offre sur Mesure
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </motion.div>
+                <motion.div whileHover={{ backgroundColor: "rgba(255,255,255,0.12)" }} className="rounded-full">
+                  <Link
+                    href="/about"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                  >
+                    Pourquoi nous choisir
+                  </Link>
+                </motion.div>
               </div>
 
-              <div className="mt-10 grid gap-4 sm:grid-cols-3">
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                className="mt-10 grid gap-4 sm:grid-cols-3"
+              >
                 {[
-                  { label: "Available Tours", value: "8+" },
-                  { label: "Top Rating", value: "4.9/5" },
-                  { label: "Travel Styles", value: "6" },
+                  { label: "Circuits Disponibles", value: "8+" },
+                  { label: "Note Clients", value: "4.9/5" },
+                  { label: "Styles de Voyages", value: "6" },
                 ].map((item) => (
-                  <div key={item.label} className="rounded-2xl border border-white/15 bg-white/10 px-4 py-5 backdrop-blur-sm">
+                  <motion.div
+                    variants={smoothFadeIn}
+                    whileHover={{ y: -6, backgroundColor: "rgba(255,255,255,0.18)" }}
+                    key={item.label}
+                    className="rounded-2xl border border-white/15 bg-white/10 px-4 py-5 backdrop-blur-sm transition-colors"
+                  >
                     <div className="text-2xl font-extrabold">{item.value}</div>
                     <div className="mt-1 text-xs uppercase tracking-[0.22em] text-white/65">{item.label}</div>
-                  </div>
+                  </motion.div>
                 ))}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
-            <div className="relative min-h-[520px]">
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="relative min-h-[520px]"
+            >
               <div className="absolute left-0 top-0 h-[70%] w-[72%] overflow-hidden rounded-[2rem] border border-white/15 shadow-2xl">
                 <Image
                   src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=80"
-                  alt="Traveler looking over a mountain tourism destination"
+                  alt="Voyageur contemplant une destination de montagne"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -329,122 +376,174 @@ export default function ProduitsPage() {
               <div className="absolute bottom-0 right-0 h-[52%] w-[56%] overflow-hidden rounded-[2rem] border border-white/15 shadow-2xl">
                 <Image
                   src="https://images.unsplash.com/photo-1468413253725-0d5181091126?auto=format&fit=crop&w=1000&q=80"
-                  alt="Beach tourism experience with clear water"
+                  alt="Expérience balnéaire avec eau cristalline"
                   fill
                   sizes="(max-width: 1024px) 75vw, 24vw"
                   className="object-cover"
                 />
               </div>
-              <div className="absolute bottom-24 left-8 max-w-xs rounded-[1.5rem] border border-white/20 bg-[#082f2a]/85 p-6 shadow-xl backdrop-blur-md">
+              <motion.div
+                whileHover={{ scale: 1.03 }}
+                transition={{ duration: 0.4 }}
+                className="absolute bottom-24 left-8 max-w-xs rounded-[1.5rem] border border-white/20 bg-[#082f2a]/85 p-6 shadow-xl backdrop-blur-md"
+              >
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#9be5b5]">
                   <Compass className="h-4 w-4" />
-                  Curated For Real Travelers
+                  Sélectionné pour vous
                 </div>
-                <p className="mt-3 text-sm leading-6 text-white/78">
-                  From short escapes to longer journeys, our products are designed to feel premium without becoming complicated.
+                <p className="mt-3 text-sm leading-6 text-white/80">
+                  Des escapades courtes aux longs périples, nos offres sont conçues pour être haut de gamme et sans tracas.
                 </p>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </section>
 
+        {/* COLLECTIONS */}
         <section className="bg-white py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-5 rounded-[2rem] border border-[#e3ede8] bg-[#f8fbfa] p-6 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={smoothFadeIn}
+              className="flex flex-col gap-5 rounded-[2rem] border border-[#e3ede8] bg-[#f8fbfa] p-6 shadow-sm lg:flex-row lg:items-center lg:justify-between"
+            >
               <div>
-                <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0f5a4f]">Collections</div>
-                <h2 className="mt-2 text-2xl font-extrabold text-gray-900">Explore Our Main Product Families</h2>
+                <div className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0f5a4f]">Nos Collections</div>
+                <h2 className="mt-2 text-2xl font-extrabold text-gray-900">Explorez nos types de séjours</h2>
               </div>
-              <div className="flex flex-wrap gap-3">
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                className="flex flex-wrap gap-3"
+              >
                 {COLLECTIONS.map((collection) => (
-                  <span
+                  <motion.span
+                    variants={smoothFadeIn}
+                    whileHover={{ scale: 1.06, backgroundColor: "#e7f5ef" }}
                     key={collection}
-                    className="rounded-full border border-[#d7e6df] bg-white px-4 py-2 text-sm font-semibold text-[#0f5a4f]"
+                    className="cursor-default rounded-full border border-[#d7e6df] bg-white px-4 py-2 text-sm font-semibold text-[#0f5a4f] transition-colors"
                   >
                     {collection}
-                  </span>
+                  </motion.span>
                 ))}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </section>
 
+        {/* GRILLE PRODUITS */}
         <section className="bg-[#f6faf8] py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={smoothFadeIn}
+              className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"
+            >
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#0f5a4f] shadow-sm">
                   <MapPinned className="h-4 w-4" />
-                  Featured Packages
+                  Offres Vedettes
                 </div>
                 <h2 className="mt-4 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-                  Discover The Tours Our Travelers Love Most.
+                  Découvrez les Voyages Préférés de nos Clients.
                 </h2>
               </div>
               <p className="max-w-xl text-sm leading-7 text-gray-600">
-                These tourism products blend visual beauty, dependable logistics, and clear value for travelers who want a polished experience.
+                Ces séjours allient beauté visuelle, logistique irréprochable et un excellent rapport qualité-prix pour une expérience parfaite.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="grid gap-6 xl:grid-cols-2">
-              {PRODUCTS.map((product) => (
-                <ProductCard key={product.id} product={product} />
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={containerVariants}
+              className="grid gap-6 xl:grid-cols-2"
+            >
+              {PRODUCTS.map((product, index) => (
+                <ProductCard key={product.id} product={product} index={index} />
               ))}
-            </div>
+            </motion.div>
           </div>
         </section>
 
+        {/* BENEFITS */}
         <section className="bg-white py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-5 lg:grid-cols-3">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={containerVariants}
+              className="grid gap-5 lg:grid-cols-3"
+            >
               {BENEFITS.map(({ icon: Icon, title, text }) => (
-                <article
+                <motion.article
+                  variants={smoothFadeIn}
+                  whileHover={{ y: -8, boxShadow: "0 20px 40px -10px rgb(0 0 0 / 0.07)" }}
                   key={title}
-                  className="rounded-[1.75rem] border border-[#e3ede8] bg-[#f8fbfa] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                  className="rounded-[1.75rem] border border-[#e3ede8] bg-[#f8fbfa] p-7 shadow-sm transition-shadow"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0f5a4f] text-white">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-5 text-xl font-bold text-gray-900">{title}</h3>
                   <p className="mt-3 text-sm leading-6 text-gray-600">{text}</p>
-                </article>
+                </motion.article>
               ))}
-            </div>
+            </motion.div>
           </div>
         </section>
 
+        {/* CTA FINAL */}
         <section className="bg-[#f6faf8] py-20">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[2.25rem] bg-[linear-gradient(135deg,#0c3b33_0%,#166347_100%)] px-8 py-12 text-center text-white shadow-2xl sm:px-12">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={smoothFadeIn}
+              className="rounded-[2.25rem] bg-[linear-gradient(135deg,#0c3b33_0%,#166347_100%)] px-8 py-12 text-center text-white shadow-2xl sm:px-12"
+            >
               <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#9be5b5]">
                 <Sparkles className="h-4 w-4" />
-                Need Something Custom?
+                Besoin d&apos;un voyage unique ?
               </div>
               <h2 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">
-                We Can Turn A Product Page Into Your Perfect Itinerary.
+                Nous transformons nos offres en votre itinéraire idéal.
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">
-                If you like one of these tours but want to adjust dates, hotels, pace, or activities, our team can tailor it for you.
+                Si vous aimez l&apos;un de ces circuits mais souhaitez ajuster les dates, les hôtels ou le rythme, notre équipe le personnalisera pour vous.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0f5a4f] transition hover:bg-[#e9f7f1]"
-                >
-                  Contact Our Team
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-                >
-                  Learn More About TourDen
-                </Link>
+                <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0f5a4f] transition hover:bg-[#e9f7f1]"
+                  >
+                    Contacter l&apos;Équipe
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </motion.div>
+                <motion.div whileHover={{ backgroundColor: "rgba(255,255,255,0.12)" }} className="rounded-full">
+                  <Link
+                    href="/about"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                  >
+                    En savoir plus sur TourDen
+                  </Link>
+                </motion.div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
-      </main>
+      </motion.main>
 
       <Footer />
     </div>

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ['gcwdhh-3000.csb.app'],
   images: {
     remotePatterns: [
       {
